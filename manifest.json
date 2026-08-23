@@ -2,6 +2,8 @@
   "name": "Război și pace — Dicționar de personaje",
   "short_name": "Război și pace",
   "start_url": "./",
+  "scope": "./",
+  "lang": "ro",
   "display": "standalone",
   "background_color": "#F2EFE9",
   "theme_color": "#F2EFE9",

@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <title>Război și pace — Dicționar de personaje</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kodchasan:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#F2EFE9; --card:#FBFAF7; --ink:#211E1A; --ink-soft:#5C564D; --line:#DDD8CE;
@@ -25,52 +25,52 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none!important;animation:none!important}
   }
-  body{font-family:'PT Serif',Georgia,serif;background:var(--paper);color:var(--ink);line-height:1.55}
+  body{font-family:'Kodchasan',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
   header{padding:28px 18px 10px;max-width:760px;margin:0 auto}
-  .eyebrow{font-family:'PT Sans',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
-  h1{font-family:'Prata',serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.15;margin:6px 0 4px}
+  .eyebrow{font-family:'Kodchasan',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+  h1{font-family:'Kodchasan',sans-serif;font-weight:700;font-size:clamp(26px,6vw,40px);line-height:1.15;margin:6px 0 4px}
   .subtitle{font-style:italic;color:var(--ink-soft);font-size:15px}
 
   .searchwrap{position:sticky;top:0;z-index:10;background:linear-gradient(var(--paper) 82%, rgba(242,239,233,0));padding:12px 18px 14px}
   .searchinner{max-width:760px;margin:0 auto}
   .searchbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:12px 18px;box-shadow:3px 3px 0 rgba(33,30,26,.14)}
   .searchbox svg{flex:none;opacity:.55}
-  #search{flex:1;border:none;background:transparent;outline:none;font-family:'PT Serif',serif;font-size:17px;color:var(--ink)}
+  #search{flex:1;border:none;background:transparent;outline:none;font-family:'Kodchasan',sans-serif;font-size:17px;color:var(--ink)}
   #search::placeholder{color:#9B948A;font-style:italic}
-  #clearBtn{border:none;background:none;cursor:pointer;font-family:'PT Sans',sans-serif;font-size:13px;color:var(--ink-soft);padding:4px 6px;display:none}
+  #clearBtn{border:none;background:none;cursor:pointer;font-family:'Kodchasan',sans-serif;font-size:13px;color:var(--ink-soft);padding:4px 6px;display:none}
   #clearBtn:focus-visible,#search:focus-visible{outline:2px solid var(--bolkonski);outline-offset:2px;border-radius:4px}
   .searchbox:focus-within{border-color:var(--bolkonski)}
-  .hint{font-family:'PT Sans',sans-serif;font-size:12.5px;color:var(--ink-soft);margin:8px 6px 0}
+  .hint{font-family:'Kodchasan',sans-serif;font-size:12.5px;color:var(--ink-soft);margin:8px 6px 0}
   .count{font-weight:700}
   .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
-  .chip{flex:none;font-family:'PT Sans',sans-serif;font-size:13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:6px 14px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+  .chip{flex:none;font-family:'Kodchasan',sans-serif;font-size:13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:6px 14px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
   .chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
   .chip:focus-visible{outline:2px solid var(--bolkonski);outline-offset:2px}
 
   main{max-width:760px;margin:0 auto;padding:6px 18px 70px}
 
   details.intro{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0 22px}
-  details.intro summary{cursor:pointer;padding:14px 16px;font-family:'PT Sans',sans-serif;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details.intro summary{cursor:pointer;padding:14px 16px;font-family:'Kodchasan',sans-serif;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
   details.intro summary::-webkit-details-marker{display:none}
   details.intro summary::after{content:"+";font-size:18px;color:var(--ink-soft)}
   details.intro[open] summary::after{content:"–"}
   details.intro summary:focus-visible{outline:2px solid var(--bolkonski);outline-offset:-2px;border-radius:10px}
   .introbody{padding:0 16px 16px;font-size:15px}
   .introbody p{margin-bottom:10px}
-  .introbody b{font-family:'PT Sans',sans-serif;font-size:13.5px}
+  .introbody b{font-family:'Kodchasan',sans-serif;font-size:13.5px}
 
   .family{margin-bottom:8px}
   .famhead{display:flex;align-items:baseline;gap:12px;margin:26px 0 4px}
-  .famhead h2{font-family:'Prata',serif;font-weight:400;font-size:21px}
-  .famhead .motto{font-family:'PT Sans',sans-serif;font-size:12px;color:var(--ink-soft)}
+  .famhead h2{font-family:'Kodchasan',sans-serif;font-weight:700;font-size:21px}
+  .famhead .motto{font-family:'Kodchasan',sans-serif;font-size:12px;color:var(--ink-soft)}
   .famrule{height:3px;border-radius:2px;margin-bottom:14px}
 
   .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px 22px;margin-bottom:10px;overflow:hidden}
   .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--fam,#999)}
   .card h3{font-size:17.5px;font-weight:700;line-height:1.25}
-  .aliases{font-family:'PT Sans',sans-serif;font-size:12.5px;color:var(--ink-soft);margin:2px 0 8px}
-  ul.rel{list-style:none;font-family:'PT Sans',sans-serif;font-size:13.5px;line-height:1.5;margin:0 0 8px}
+  .aliases{font-family:'Kodchasan',sans-serif;font-size:12.5px;color:var(--ink-soft);margin:2px 0 8px}
+  ul.rel{list-style:none;font-family:'Kodchasan',sans-serif;font-size:13.5px;line-height:1.5;margin:0 0 8px}
   ul.rel li{position:relative;padding-left:15px;margin-bottom:3px}
   ul.rel li::before{content:"—";position:absolute;left:0;color:var(--fam,#999);font-weight:700}
   ul.rel b{color:var(--ink)}
@@ -79,12 +79,13 @@
   mark{background:#F1DE9C;color:inherit;border-radius:2px;padding:0 1px}
 
   #empty{display:none;text-align:center;padding:50px 20px;color:var(--ink-soft)}
-  #empty .big{font-family:'Prata',serif;font-size:22px;color:var(--ink);margin-bottom:8px}
-  footer{max-width:760px;margin:0 auto;padding:0 18px 40px;font-family:'PT Sans',sans-serif;font-size:12.5px;color:var(--ink-soft)}
+  #empty .big{font-family:'Kodchasan',sans-serif;font-size:22px;color:var(--ink);margin-bottom:8px}
+  footer{max-width:760px;margin:0 auto;padding:0 18px 40px;font-family:'Kodchasan',sans-serif;font-size:12.5px;color:var(--ink-soft)}
 
-  body.searching .card::after{content:attr(data-famlabel);position:absolute;top:12px;right:12px;font-family:'PT Sans',sans-serif;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  body.searching .card::after{content:attr(data-famlabel);position:absolute;top:12px;right:12px;font-family:'Kodchasan',sans-serif;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
   #results .famhead{margin-top:18px}
   #results .famhead h2{font-size:18px}
+  input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
   header{padding-top:calc(28px + env(safe-area-inset-top))}
   .searchwrap{top:env(safe-area-inset-top)}
 </style>
@@ -104,7 +105,7 @@
       <input id="search" type="search" placeholder="ex: Pierre, Natașa, Dolohov…" aria-label="Caută un personaj" autocomplete="off">
       <button id="clearBtn" aria-label="Șterge căutarea">șterge</button>
     </div>
-    <div class="hint" id="hint"><span class="count" id="count"></span> personaje</div>
+    <div class="hint" id="hint" aria-live="polite"><span class="count" id="count"></span> personaje</div>
     <div class="chips" id="chips" role="group" aria-label="Filtrează după familie">
       <button class="chip" data-fam="all" aria-pressed="true">Toate</button>
       <button class="chip" data-fam="rostov" aria-pressed="false">Rostov</button>
@@ -316,7 +317,7 @@
   <div class="famhead"><h2>Familia Bezuhov</h2><span class="motto">averea uriașă & moștenitorul neașteptat</span></div>
   <div class="famrule" style="background:var(--bezuhov)"></div>
 
-  <article class="card" style="--fam:var(--bezuhov)" data-search="kirill vladimirovici bezuhov batranul conte magnat">
+  <article class="card" style="--fam:var(--bezuhov)" data-search="kirill vladimirovici bezuhov bezukhov kiril batranul conte magnat">
     <h3>Contele Kirill Vladimirovici Bezuhov</h3>
     <div class="aliases">bătrânul magnat</div>
     <ul class="rel">
@@ -340,7 +341,7 @@
     <p class="char">Rivale directe ale lui Pierre la moștenire; cea mare duce lupta.</p>
   </article>
 
-  <article class="card" style="--fam:var(--bezuhov)" data-search="pierre bezuhov piotr kirillovici protagonist ochelari">
+  <article class="card" style="--fam:var(--bezuhov)" data-search="pierre bezuhov bezukhov bezukov piotr kirillovici protagonist ochelari">
     <h3>Pierre Bezuhov</h3>
     <div class="aliases">Piotr Kirillovici · „contele Bezuhov"</div>
     <ul class="rel">
@@ -361,7 +362,7 @@
 
   <div class="warn" data-search="karagin kuraghin julie karagina confuzie">⚠️ <b>Nu confunda</b> familia <b>Kuraghin</b> cu Julie <b>Karagina</b> (moștenitoare bogată, prietena prințesei Maria) — nume aproape identice, familii diferite!</div>
 
-  <article class="card" style="--fam:var(--kuraghin)" data-search="vasili kuraghin vasilii sergheevici sergeevici print curtean intrigant tatal">
+  <article class="card" style="--fam:var(--kuraghin)" data-search="vasili kuraghin kuragin vasilii sergheevici sergeevici print curtean intrigant tatal">
     <h3>Prințul Vasili Kuraghin</h3>
     <div class="aliases">Vasili Sergheevici · curtean influent</div>
     <ul class="rel">
@@ -373,7 +374,7 @@
     <p class="char">Intrigant, vorbește languros; aranjează căsătorii în folos propriu.</p>
   </article>
 
-  <article class="card" style="--fam:var(--kuraghin)" data-search="helene elena vasilievna kuraghina frumoasa">
+  <article class="card" style="--fam:var(--kuraghin)" data-search="helene elen elena vasilievna kuraghina kuragina frumoasa">
     <h3>Hélène Kuraghina</h3>
     <div class="aliases">Elena Vasilievna</div>
     <ul class="rel">
@@ -384,7 +385,7 @@
     <p class="char">Frumusețe statuară, admirată în saloane; goală pe dinăuntru.</p>
   </article>
 
-  <article class="card" style="--fam:var(--kuraghin)" data-search="anatol kuraghin anatoli vasilievici anatole chipes fiul">
+  <article class="card" style="--fam:var(--kuraghin)" data-search="anatol kuraghin kuragin anatoli vasilievici anatole chipes fiul">
     <h3>Anatol Kuraghin</h3>
     <div class="aliases">Anatole</div>
     <ul class="rel">
@@ -396,7 +397,7 @@
     <p class="char">Chipeș, egoist desăvârșit. Ține-l minte: face rău.</p>
   </article>
 
-  <article class="card" style="--fam:var(--kuraghin)" data-search="ippolit kuraghin vasilievici hippolyte prostut fiul">
+  <article class="card" style="--fam:var(--kuraghin)" data-search="ippolit kuraghin kuragin vasilievici hippolyte prostut fiul">
     <h3>Ippolit Kuraghin</h3>
     <div class="aliases">Hippolyte</div>
     <ul class="rel">
@@ -453,7 +454,7 @@
     <p class="char">Mic, brunet, graseiat („Ghostov!"). Inimos și onorabil.</p>
   </article>
 
-  <article class="card" style="--fam:var(--militari)" data-search="fiodor dolohov duelist jucator ofiter temerar">
+  <article class="card" style="--fam:var(--militari)" data-search="fiodor dolohov dolokhov duelist jucator ofiter temerar">
     <h3>Fiodor Dolohov</h3>
     <div class="aliases">ofițer temerar · duelist</div>
     <ul class="rel">
@@ -517,7 +518,7 @@
     <p class="char">Moscovit cu limbă ascuțită; amestecă rusa neaoșă cu franțuzisme și ironizează pe toată lumea.</p>
   </article>
 
-  <article class="card" style="--fam:var(--societate)" data-search="anna pavlovna scherer salon petersburg doamna de onoare">
+  <article class="card" style="--fam:var(--societate)" data-search="anna pavlovna scherer serer salon petersburg doamna de onoare">
     <h3>Anna Pavlovna Scherer</h3>
     <div class="aliases">doamnă de onoare a împărătesei</div>
     <ul class="rel">
@@ -527,7 +528,7 @@
     <p class="char">Salonul ei e un barometru al opiniei oficiale.</p>
   </article>
 
-  <article class="card" style="--fam:var(--societate)" data-search="marya dmitrievna ahrosimova doamna moscovita directa dragon nasa">
+  <article class="card" style="--fam:var(--societate)" data-search="marya dmitrievna ahrosimova akhrosimova doamna moscovita directa dragon nasa">
     <h3>Marya Dmitrievna Ahrosimova</h3>
     <div class="aliases">„le terrible dragon"</div>
     <ul class="rel">
@@ -549,12 +550,25 @@
     <h3>Julie Karagina</h3>
     <div class="aliases">moștenitoare bogată</div>
     <ul class="rel">
+      <li><b>Fiica</b> Mariei Lvovna Karagina — împreună vizitează Rostovii de ziua Natașei</li>
       <li><b>Prietena prin corespondență</b> a prințesei Maria</li>
       <li><b>Curtată</b> de Boris Drubețkoi</li>
       <li><b>Karagin ≠ Kuraghin</b> — familii diferite!</li>
     </ul>
     <p class="char">Melancolică la modă.</p>
   </article>
+  <article class="card" style="--fam:var(--societate)" data-search="lorrain doctor mortemart viconte morio abate mihail ivanovici arhitect dimmler figuranti">
+    <h3>Figuranți de reținut (începutul romanului)</h3>
+    <div class="aliases">apar des, dar nu trebuie urmăriți în detaliu</div>
+    <ul class="rel">
+      <li><b>Doctorul Lorrain</b> — medicul francez de la căpătâiul contelui Bezuhov</li>
+      <li><b>Vicontele Mortemart & abatele Morio</b> — emigranți francezi, „atracțiile" salonului Annei Pavlovna</li>
+      <li><b>Mihail Ivanovici</b> — arhitectul bătrânului prinț Bolkonski, tovarășul lui de masă la Lîsîe Gorî</li>
+      <li><b>Dimmler</b> — muzicianul casei Rostov (apare mai târziu)</li>
+    </ul>
+    <p class="char">Dacă un nume apare o dată-două și dispare, aproape sigur e figurant.</p>
+  </article>
+
 </section>
 
 <!-- ISTORICE -->
@@ -636,7 +650,7 @@
   <div class="famhead"><h2>Cei trei protagoniști</h2></div>
   <div class="famrule" style="background:var(--ink)"></div>
   <table style="width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14.5px;margin-top:6px">
-    <tr><th style="font-family:'PT Sans',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)">Personaj</th><th style="font-family:'PT Sans',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)">Caută…</th><th style="font-family:'PT Sans',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)">Familia</th></tr>
+    <tr><th style="font-family:'Kodchasan',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)">Personaj</th><th style="font-family:'Kodchasan',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)">Caută…</th><th style="font-family:'Kodchasan',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)">Familia</th></tr>
     <tr><td style="padding:10px 12px;border-bottom:1px solid var(--line)"><b>Pierre Bezuhov</b></td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">sensul vieții</td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">Bezuhov</td></tr>
     <tr><td style="padding:10px 12px;border-bottom:1px solid var(--line)"><b>Andrei Bolkonski</b></td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">gloria, apoi liniștea</td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">Bolkonski</td></tr>
     <tr><td style="padding:10px 12px"><b>Natașa Rostova</b></td><td style="padding:10px 12px">iubirea, viața însăși</td><td style="padding:10px 12px">Rostov</td></tr>
