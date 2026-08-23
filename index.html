@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Război și pace">
+<meta name="theme-color" content="#F2EFE9">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<title>Război și pace — Dicționar de personaje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EFE9; --card:#FBFAF7; --ink:#211E1A; --ink-soft:#5C564D; --line:#DDD8CE;
+    --rostov:#A9761F; --bolkonski:#3E5C76; --bezuhov:#4A6B4F; --kuraghin:#8E3B46;
+    --drubetkoi:#7B5E7B; --militari:#5F6B54; --societate:#6B5A7E; --istorice:#4A463F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+  body{font-family:'PT Serif',Georgia,serif;background:var(--paper);color:var(--ink);line-height:1.55}
+  header{padding:28px 18px 10px;max-width:760px;margin:0 auto}
+  .eyebrow{font-family:'PT Sans',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+  h1{font-family:'Prata',serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.15;margin:6px 0 4px}
+  .subtitle{font-style:italic;color:var(--ink-soft);font-size:15px}
+
+  .searchwrap{position:sticky;top:0;z-index:10;background:linear-gradient(var(--paper) 82%, rgba(242,239,233,0));padding:12px 18px 14px}
+  .searchinner{max-width:760px;margin:0 auto}
+  .searchbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:12px 18px;box-shadow:3px 3px 0 rgba(33,30,26,.14)}
+  .searchbox svg{flex:none;opacity:.55}
+  #search{flex:1;border:none;background:transparent;outline:none;font-family:'PT Serif',serif;font-size:17px;color:var(--ink)}
+  #search::placeholder{color:#9B948A;font-style:italic}
+  #clearBtn{border:none;background:none;cursor:pointer;font-family:'PT Sans',sans-serif;font-size:13px;color:var(--ink-soft);padding:4px 6px;display:none}
+  #clearBtn:focus-visible,#search:focus-visible{outline:2px solid var(--bolkonski);outline-offset:2px;border-radius:4px}
+  .searchbox:focus-within{border-color:var(--bolkonski)}
+  .hint{font-family:'PT Sans',sans-serif;font-size:12.5px;color:var(--ink-soft);margin:8px 6px 0}
+  .count{font-weight:700}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;font-family:'PT Sans',sans-serif;font-size:13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:6px 14px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+  .chip:focus-visible{outline:2px solid var(--bolkonski);outline-offset:2px}
+
+  main{max-width:760px;margin:0 auto;padding:6px 18px 70px}
+
+  details.intro{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0 22px}
+  details.intro summary{cursor:pointer;padding:14px 16px;font-family:'PT Sans',sans-serif;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details.intro summary::-webkit-details-marker{display:none}
+  details.intro summary::after{content:"+";font-size:18px;color:var(--ink-soft)}
+  details.intro[open] summary::after{content:"–"}
+  details.intro summary:focus-visible{outline:2px solid var(--bolkonski);outline-offset:-2px;border-radius:10px}
+  .introbody{padding:0 16px 16px;font-size:15px}
+  .introbody p{margin-bottom:10px}
+  .introbody b{font-family:'PT Sans',sans-serif;font-size:13.5px}
+
+  .family{margin-bottom:8px}
+  .famhead{display:flex;align-items:baseline;gap:12px;margin:26px 0 4px}
+  .famhead h2{font-family:'Prata',serif;font-weight:400;font-size:21px}
+  .famhead .motto{font-family:'PT Sans',sans-serif;font-size:12px;color:var(--ink-soft)}
+  .famrule{height:3px;border-radius:2px;margin-bottom:14px}
+
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px 22px;margin-bottom:10px;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--fam,#999)}
+  .card h3{font-size:17.5px;font-weight:700;line-height:1.25}
+  .aliases{font-family:'PT Sans',sans-serif;font-size:12.5px;color:var(--ink-soft);margin:2px 0 8px}
+  ul.rel{list-style:none;font-family:'PT Sans',sans-serif;font-size:13.5px;line-height:1.5;margin:0 0 8px}
+  ul.rel li{position:relative;padding-left:15px;margin-bottom:3px}
+  ul.rel li::before{content:"—";position:absolute;left:0;color:var(--fam,#999);font-weight:700}
+  ul.rel b{color:var(--ink)}
+  p.char{font-size:14px;font-style:italic;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:7px}
+  .warn{background:#F6EBE3;border:1px solid #E0C9B8;border-radius:10px;padding:12px 16px;font-size:14.5px;margin-bottom:10px}
+  mark{background:#F1DE9C;color:inherit;border-radius:2px;padding:0 1px}
+
+  #empty{display:none;text-align:center;padding:50px 20px;color:var(--ink-soft)}
+  #empty .big{font-family:'Prata',serif;font-size:22px;color:var(--ink);margin-bottom:8px}
+  footer{max-width:760px;margin:0 auto;padding:0 18px 40px;font-family:'PT Sans',sans-serif;font-size:12.5px;color:var(--ink-soft)}
+
+  body.searching .card::after{content:attr(data-famlabel);position:absolute;top:12px;right:12px;font-family:'PT Sans',sans-serif;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  #results .famhead{margin-top:18px}
+  #results .famhead h2{font-size:18px}
+  header{padding-top:calc(28px + env(safe-area-inset-top))}
+  .searchwrap{top:env(safe-area-inset-top)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Lev Tolstoi · ghid de lectură</div>
+  <h1>Război și pace<br>Dicționar de personaje</h1>
+  <p class="subtitle">Cine cu cine e rudă. Caută orice variantă de nume — Natașa, Natalia sau Rostova duc la același personaj.</p>
+</header>
+
+<div class="searchwrap">
+  <div class="searchinner">
+    <div class="searchbox">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      <input id="search" type="search" placeholder="ex: Pierre, Natașa, Dolohov…" aria-label="Caută un personaj" autocomplete="off">
+      <button id="clearBtn" aria-label="Șterge căutarea">șterge</button>
+    </div>
+    <div class="hint" id="hint"><span class="count" id="count"></span> personaje</div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrează după familie">
+      <button class="chip" data-fam="all" aria-pressed="true">Toate</button>
+      <button class="chip" data-fam="rostov" aria-pressed="false">Rostov</button>
+      <button class="chip" data-fam="bolkonski" aria-pressed="false">Bolkonski</button>
+      <button class="chip" data-fam="bezuhov" aria-pressed="false">Bezuhov</button>
+      <button class="chip" data-fam="kuraghin" aria-pressed="false">Kuraghin</button>
+      <button class="chip" data-fam="drubetkoi" aria-pressed="false">Drubețkoi</button>
+      <button class="chip" data-fam="militari" aria-pressed="false">Militari & prieteni</button>
+      <button class="chip" data-fam="societate" aria-pressed="false">Societatea</button>
+      <button class="chip" data-fam="istorice" aria-pressed="false">Istorice</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<details class="intro">
+  <summary>Cum funcționează numele rusești (citește întâi!)</summary>
+  <div class="introbody">
+    <p>Cea mai mare dificultate la citit: <b>același personaj apare sub 3–4 nume diferite.</b></p>
+    <p><b>Nume + patronimic:</b> „Piotr Kirillovici" = Piotr, fiul lui Kirill. Formulă politicoasă de adresare.</p>
+    <p><b>Diminutive:</b> Natalia → Natașa · Nikolai → Nikolenka / Kolea · Piotr → Petia · Maria → Mașa.</p>
+    <p><b>Forme franceze:</b> aristocrația vorbea franceza, deci Piotr = <b>Pierre</b>, Elena = <b>Hélène</b>, Andrei = <b>André</b>, Anatoli = <b>Anatole</b>.</p>
+    <p><b>Titluri:</b> uneori Tolstoi folosește doar „contele" sau „prințul".</p>
+    <p><i>Exemplu: Pierre = Piotr Kirillovici Bezuhov = „contele Bezuhov" (după moștenire) — aceeași persoană.</i></p>
+  </div>
+</details>
+
+<div id="results" hidden>
+  <div id="headP">
+    <div class="famhead"><h2>Personajul căutat</h2></div>
+    <div class="famrule" style="background:var(--ink)"></div>
+  </div>
+  <div id="resPrimary"></div>
+  <div id="headS">
+    <div class="famhead"><h2>Menționat și la</h2></div>
+    <div class="famrule" style="background:var(--line)"></div>
+  </div>
+  <div id="resSecondary"></div>
+</div>
+
+<!-- ROSTOV -->
+<section class="family" data-fam="rostov" style="--fam:var(--rostov)">
+  <div class="famhead"><h2>Familia Rostov</h2><span class="motto">Moscova — caldă, generoasă, risipitoare</span></div>
+  <div class="famrule" style="background:var(--rostov)"></div>
+
+  <article class="card" style="--fam:var(--rostov)" data-search="ilia andreevici rostov contele rostov batranul rostov tatal">
+    <h3>Contele Ilia Andreevici Rostov</h3>
+    <div class="aliases">„bătrânul conte"</div>
+    <ul class="rel">
+      <li><b>Soțul</b> contesei Natalia Rostova</li>
+      <li><b>Tatăl</b> lui: Vera, Nikolai, Natașa, Petia</li>
+      <li><b>Tutorele</b> Soniei (nepoată orfană, crescută în casă)</li>
+    </ul>
+    <p class="char">Ospitalier și bun, dar risipitor; familia alunecă spre ruină financiară.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--rostov)" data-search="natalia rostova contesa rostova mama">
+    <h3>Contesa Natalia Rostova</h3>
+    <div class="aliases">mama familiei</div>
+    <ul class="rel">
+      <li><b>Soția</b> contelui Ilia Rostov</li>
+      <li><b>Mama</b> lui: Vera, Nikolai, Natașa, Petia</li>
+      <li><b>Prietenă din tinerețe</b> cu Anna Mihailovna Drubețkaia</li>
+    </ul>
+    <p class="char">Devotată copiilor, obosită de griji.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--rostov)" data-search="nikolai rostov ilici nikolenka kolea nicolas husar fiul cel mare">
+    <h3>Nikolai Rostov</h3>
+    <div class="aliases">Nikolai Ilici · Nikolenka · Kolea · Nicolas</div>
+    <ul class="rel">
+      <li><b>Fiul cel mare</b> al lui Ilia și al Nataliei Rostov</li>
+      <li><b>Frate</b> cu Vera, Natașa, Petia</li>
+      <li><b>Iubit din copilărie</b> de verișoara Sonia</li>
+      <li><b>Prieten și subordonat</b> al lui Denisov (husari)</li>
+      <li><b>Prieten din copilărie</b> cu Boris Drubețkoi</li>
+    </ul>
+    <p class="char">Impulsiv, onest; unul dintre protagoniști.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--rostov)" data-search="vera rostova ilinicina berg fiica cea mare">
+    <h3>Vera Rostova</h3>
+    <div class="aliases">fiica cea mare</div>
+    <ul class="rel">
+      <li><b>Fiica</b> lui Ilia și a Nataliei Rostov</li>
+      <li><b>Soră</b> cu Nikolai, Natașa, Petia</li>
+      <li><b>Se mărită</b> cu ofițerul Berg</li>
+    </ul>
+    <p class="char">Frumoasă dar rece; „parcă nu e a noastră", glumesc ai ei.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--rostov)" data-search="natasa rostova natalia ilinicina natasha eroina protagonista">
+    <h3>Natașa Rostova</h3>
+    <div class="aliases">Natalia Ilinicina · eroina romanului</div>
+    <ul class="rel">
+      <li><b>Fiica</b> lui Ilia și a Nataliei Rostov</li>
+      <li><b>Soră</b> cu Vera, Nikolai, Petia</li>
+      <li><b>Cea mai bună prietenă</b> a Soniei (confidenta ei)</li>
+      <li><b>Prima iubire (copilărească):</b> Boris Drubețkoi</li>
+      <li><b>Fina</b> Mariei Dmitrievna Ahrosimova</li>
+    </ul>
+    <p class="char">Vie, spontană, muzicală — coloana vertebrală emoțională a cărții.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--rostov)" data-search="petia rostov piotr ilici mezinul copil">
+    <h3>Petia Rostov</h3>
+    <div class="aliases">Piotr Ilici · mezinul</div>
+    <ul class="rel">
+      <li><b>Fiul cel mic</b> al lui Ilia și al Nataliei Rostov</li>
+      <li><b>Frate</b> cu Vera, Nikolai, Natașa</li>
+    </ul>
+    <p class="char">Copil la început; important spre finalul romanului.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--rostov)" data-search="sonia verisoara orfana sofia alexandrovna">
+    <h3>Sonia</h3>
+    <div class="aliases">Sofia Alexandrovna · nepoata săracă a familiei</div>
+    <ul class="rel">
+      <li><b>Nepoată orfană</b> a contelui Rostov, crescută în casă</li>
+      <li><b>Verișoară</b> cu copiii Rostov</li>
+      <li><b>Îndrăgostită</b> din copilărie de Nikolai</li>
+      <li><b>Confidenta</b> Natașei</li>
+      <li><b>Cerută de soție</b> de Dolohov (îl refuză)</li>
+    </ul>
+    <p class="char">Blândă și devotată; poziția de rudă săracă e o tensiune constantă.</p>
+  </article>
+</section>
+
+<!-- BOLKONSKI -->
+<section class="family" data-fam="bolkonski" style="--fam:var(--bolkonski)">
+  <div class="famhead"><h2>Familia Bolkonski</h2><span class="motto">Lîsîe Gorî — severă, intelectuală, mândră</span></div>
+  <div class="famrule" style="background:var(--bolkonski)"></div>
+
+  <article class="card" style="--fam:var(--bolkonski)" data-search="nikolai andreevici bolkonski batranul print general tatal">
+    <h3>Prințul Nikolai Andreevici Bolkonski</h3>
+    <div class="aliases">„bătrânul prinț"</div>
+    <ul class="rel">
+      <li><b>Tatăl</b> lui Andrei și al Mariei</li>
+      <li><b>Socrul</b> Lizei</li>
+      <li><b>Bunicul</b> lui Nikolușka</li>
+      <li><b>Vechi camarad</b> al generalilor din epoca Ecaterinei; îl cunoaște pe Kutuzov</li>
+    </ul>
+    <p class="char">General în retragere, tiranic și sarcastic; își iubește copiii, dar îi chinuie.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--bolkonski)" data-search="andrei bolkonski andre print protagonist">
+    <h3>Prințul Andrei Bolkonski</h3>
+    <div class="aliases">prince André</div>
+    <ul class="rel">
+      <li><b>Fiul</b> bătrânului prinț Bolkonski</li>
+      <li><b>Fratele</b> prințesei Maria</li>
+      <li><b>Soțul</b> Lizei („mica prințesă")</li>
+      <li><b>Tatăl</b> lui Nikolușka</li>
+      <li><b>Cel mai bun prieten</b> al lui Pierre Bezuhov</li>
+      <li><b>Aghiotantul</b> lui Kutuzov în campania din 1805</li>
+    </ul>
+    <p class="char">Inteligent, ambițios, dezamăgit; caută gloria și sensul. Protagonist.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--bolkonski)" data-search="maria bolkonskaia masa marie printesa fiica religioasa marya">
+    <h3>Prințesa Maria Bolkonskaia</h3>
+    <div class="aliases">Mașa · Marie · Marya</div>
+    <ul class="rel">
+      <li><b>Fiica</b> bătrânului prinț Bolkonski</li>
+      <li><b>Sora</b> lui Andrei; <b>cumnata</b> Lizei</li>
+      <li><b>Mătușa</b> lui Nikolușka (îl crește)</li>
+      <li><b>Corespondează</b> cu Julie Karagina</li>
+      <li><b>Companioană:</b> M-lle Bourienne</li>
+      <li><b>Pețită</b> (prin prințul Vasili) de Anatol Kuraghin</li>
+    </ul>
+    <p class="char">Profund religioasă, răbdătoare, cu „ochi luminoși". Suflet mare.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--bolkonski)" data-search="liza bolkonskaia mica printesa sotia lui andrei lise meinen">
+    <h3>Liza Bolkonskaia</h3>
+    <div class="aliases">„mica prințesă"</div>
+    <ul class="rel">
+      <li><b>Soția</b> lui Andrei; <b>nora</b> bătrânului prinț</li>
+      <li><b>Cumnata</b> Mariei</li>
+      <li><b>Mama</b> lui Nikolușka</li>
+    </ul>
+    <p class="char">Drăgălașă, mondenă, cu „buza scurtă cu puf"; căsnicie nefericită. Însărcinată la începutul romanului.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--bolkonski)" data-search="nikoluska nikolenka fiul lui andrei copil">
+    <h3>Nikolușka</h3>
+    <div class="aliases">Nikolenka Bolkonski</div>
+    <ul class="rel">
+      <li><b>Fiul</b> lui Andrei și al Lizei</li>
+      <li><b>Nepotul</b> bătrânului prinț; crescut de <b>mătușa</b> Maria</li>
+    </ul>
+    <p class="char">Atenție: diminutivul seamănă cu al lui Nikolai Rostov.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--bolkonski)" data-search="mademoiselle bourienne companioana franceza">
+    <h3>Mademoiselle Bourienne</h3>
+    <div class="aliases">companioana franceză</div>
+    <ul class="rel">
+      <li><b>Fără rudenie</b> — angajata casei Bolkonski, companioana Mariei</li>
+      <li><b>Flirtează</b> cu Anatol Kuraghin când acesta vine în pețit</li>
+    </ul>
+    <p class="char">Veselă, cochetă, nu întru totul de încredere.</p>
+  </article>
+</section>
+
+<!-- BEZUHOV -->
+<section class="family" data-fam="bezuhov" style="--fam:var(--bezuhov)">
+  <div class="famhead"><h2>Familia Bezuhov</h2><span class="motto">averea uriașă & moștenitorul neașteptat</span></div>
+  <div class="famrule" style="background:var(--bezuhov)"></div>
+
+  <article class="card" style="--fam:var(--bezuhov)" data-search="kirill vladimirovici bezuhov batranul conte magnat">
+    <h3>Contele Kirill Vladimirovici Bezuhov</h3>
+    <div class="aliases">bătrânul magnat</div>
+    <ul class="rel">
+      <li><b>Tatăl</b> (nelegitim) al lui Pierre</li>
+      <li><b>Unchiul</b> celor trei prințese care trăiesc în casa lui</li>
+      <li><b>Rudă</b> cu prințul Vasili Kuraghin, care îi râvnește moștenirea</li>
+      <li><b>Nașul</b> lui Boris Drubețkoi</li>
+    </ul>
+    <p class="char">Unul dintre cei mai bogați oameni din Rusia; pe moarte la începutul romanului.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--bezuhov)" data-search="cele trei printese catiche katerina semionovna mamontova olga sofia sophie mijlocia nepoatele casa bezuhov mostenire alunita">
+    <h3>Cele trei prințese: Catiche · Olga · Sofia</h3>
+    <div class="aliases">cea mare: Katerina Semionovna („Catiche") · mijlocia: Olga · cea mică: Sofia</div>
+    <ul class="rel">
+      <li><b>Nepoatele</b> bătrânului conte Bezuhov — locuiesc în casa lui</li>
+      <li><b>Verișoare</b> cu Pierre (îl tratează ca pe un intrus)</li>
+      <li><b>Catiche uneltește</b> cu prințul Vasili la căpătâiul contelui, pentru moștenire</li>
+      <li><b>Olga și Sofia</b> au roluri minore — Olga e trimisă după bulionul unchiului; una din ele e „cea cu alunița", care râde de Pierre</li>
+    </ul>
+    <p class="char">Rivale directe ale lui Pierre la moștenire; cea mare duce lupta.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--bezuhov)" data-search="pierre bezuhov piotr kirillovici protagonist ochelari">
+    <h3>Pierre Bezuhov</h3>
+    <div class="aliases">Piotr Kirillovici · „contele Bezuhov"</div>
+    <ul class="rel">
+      <li><b>Fiul nelegitim</b> (apoi recunoscut și moștenitor) al contelui Kirill</li>
+      <li><b>Cel mai bun prieten</b> al lui Andrei Bolkonski</li>
+      <li><b>Devine soțul</b> lui Hélène Kuraghina (devreme în roman)</li>
+      <li><b>Ginerele</b> prințului Vasili; <b>cumnat</b> cu Anatol și Ippolit</li>
+      <li><b>Discipolul</b> francmasonului Bazdeev</li>
+    </ul>
+    <p class="char">Masiv, stângaci, cu ochelari; mereu în căutarea sensului vieții. Protagonist.</p>
+  </article>
+</section>
+
+<!-- KURAGHIN -->
+<section class="family" data-fam="kuraghin" style="--fam:var(--kuraghin)">
+  <div class="famhead"><h2>Familia Kuraghin</h2><span class="motto">Petersburg — frumoasă, superficială, prădătoare</span></div>
+  <div class="famrule" style="background:var(--kuraghin)"></div>
+
+  <div class="warn" data-search="karagin kuraghin julie karagina confuzie">⚠️ <b>Nu confunda</b> familia <b>Kuraghin</b> cu Julie <b>Karagina</b> (moștenitoare bogată, prietena prințesei Maria) — nume aproape identice, familii diferite!</div>
+
+  <article class="card" style="--fam:var(--kuraghin)" data-search="vasili kuraghin vasilii sergheevici sergeevici print curtean intrigant tatal">
+    <h3>Prințul Vasili Kuraghin</h3>
+    <div class="aliases">Vasili Sergheevici · curtean influent</div>
+    <ul class="rel">
+      <li><b>Tatăl</b> lui Hélène, Anatol și Ippolit</li>
+      <li><b>Rudă</b> a bătrânului conte Bezuhov — se instalează în casa acestuia în timpul agoniei, uneltind cu Catiche pentru moștenire</li>
+      <li><b>Devine socrul</b> lui Pierre</li>
+      <li><b>Îl duce pe Anatol în pețit</b> la prințesa Maria</li>
+    </ul>
+    <p class="char">Intrigant, vorbește languros; aranjează căsătorii în folos propriu.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--kuraghin)" data-search="helene elena vasilievna kuraghina frumoasa">
+    <h3>Hélène Kuraghina</h3>
+    <div class="aliases">Elena Vasilievna</div>
+    <ul class="rel">
+      <li><b>Fiica</b> prințului Vasili</li>
+      <li><b>Sora</b> lui Anatol și Ippolit</li>
+      <li><b>Devine soția</b> lui Pierre (devreme în roman)</li>
+    </ul>
+    <p class="char">Frumusețe statuară, admirată în saloane; goală pe dinăuntru.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--kuraghin)" data-search="anatol kuraghin anatoli vasilievici anatole chipes fiul">
+    <h3>Anatol Kuraghin</h3>
+    <div class="aliases">Anatole</div>
+    <ul class="rel">
+      <li><b>Fiul</b> prințului Vasili</li>
+      <li><b>Fratele</b> lui Hélène și Ippolit; <b>cumnatul</b> lui Pierre</li>
+      <li><b>Adus în pețit</b> la prințesa Maria de tatăl său</li>
+      <li><b>Tovarăș de chefuri</b> cu Dolohov</li>
+    </ul>
+    <p class="char">Chipeș, egoist desăvârșit. Ține-l minte: face rău.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--kuraghin)" data-search="ippolit kuraghin vasilievici hippolyte prostut fiul">
+    <h3>Ippolit Kuraghin</h3>
+    <div class="aliases">Hippolyte</div>
+    <ul class="rel">
+      <li><b>Fiul</b> prințului Vasili</li>
+      <li><b>Fratele</b> lui Hélène și Anatol</li>
+    </ul>
+    <p class="char">Prostuț, spune anecdote fără sens; măcar e inofensiv.</p>
+  </article>
+</section>
+
+<!-- DRUBETKOI -->
+<section class="family" data-fam="drubetkoi" style="--fam:var(--drubetkoi)">
+  <div class="famhead"><h2>Familia Drubețkoi</h2><span class="motto">nume mare, bani puțini</span></div>
+  <div class="famrule" style="background:var(--drubetkoi)"></div>
+
+  <article class="card" style="--fam:var(--drubetkoi)" data-search="anna mihailovna drubetkaia printesa saracita mama">
+    <h3>Anna Mihailovna Drubețkaia</h3>
+    <div class="aliases">prințesă scăpătată</div>
+    <ul class="rel">
+      <li><b>Mama</b> lui Boris</li>
+      <li><b>Prietenă din tinerețe</b> cu contesa Rostova</li>
+      <li><b>Se agață</b> de rudenia cu Bezuhovii pentru viitorul fiului</li>
+    </ul>
+    <p class="char">Luptă cu o tenacitate jenantă pentru cariera lui Boris.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--drubetkoi)" data-search="boris drubetkoi carierist fiul">
+    <h3>Boris Drubețkoi</h3>
+    <div class="aliases">fiul</div>
+    <ul class="rel">
+      <li><b>Fiul</b> Annei Mihailovna</li>
+      <li><b>Finul</b> bătrânului conte Bezuhov</li>
+      <li><b>Crescut parțial la Rostovi</b> — prieten din copilărie cu Nikolai</li>
+      <li><b>Prima iubire</b> a Natașei</li>
+      <li><b>Curtează partide bogate</b> — printre ele Julie Karagina</li>
+    </ul>
+    <p class="char">Devine un carierist calculat, rece.</p>
+  </article>
+</section>
+
+<!-- MILITARI -->
+<section class="family" data-fam="militari" style="--fam:var(--militari)">
+  <div class="famhead"><h2>Militari & prieteni</h2></div>
+  <div class="famrule" style="background:var(--militari)"></div>
+
+  <article class="card" style="--fam:var(--militari)" data-search="vasili denisov vasilii dmitrici husar ghostov graseiat ofiter vaska">
+    <h3>Vasili Denisov</h3>
+    <div class="aliases">Vasili Dmitrici · „Vaska" · ofițer de husari</div>
+    <ul class="rel">
+      <li><b>Comandantul și prietenul</b> lui Nikolai Rostov</li>
+      <li><b>Oaspete</b> al casei Rostov; <b>o cere pe Natașa</b> (refuzat cu blândețe)</li>
+      <li><b>Ordonanță:</b> Lavrușka</li>
+    </ul>
+    <p class="char">Mic, brunet, graseiat („Ghostov!"). Inimos și onorabil.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--militari)" data-search="fiodor dolohov duelist jucator ofiter temerar">
+    <h3>Fiodor Dolohov</h3>
+    <div class="aliases">ofițer temerar · duelist</div>
+    <ul class="rel">
+      <li><b>Tovarăș de chefuri</b> cu Anatol Kuraghin și, la început, cu Pierre</li>
+      <li><b>Intră în conflict</b> cu Pierre (din cauza lui Hélène)</li>
+      <li><b>O cere pe Sonia</b> (refuzat); se răzbună pe Nikolai la cărți</li>
+      <li><b>Își adoră</b> mama și sora</li>
+    </ul>
+    <p class="char">Rece, crud, apare mereu unde e pericol.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--militari)" data-search="alphonse berg ofiter german arivist sotul verei">
+    <h3>Alphonse Berg</h3>
+    <div class="aliases">ofițer arivist</div>
+    <ul class="rel">
+      <li><b>Soțul</b> Verei Rostova — <b>ginerele</b> Rostovilor</li>
+    </ul>
+    <p class="char">Corect și plicticos, vorbește doar despre sine.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--militari)" data-search="platon karataev soldat taran prizonierat proverbe">
+    <h3>Platon Karataev</h3>
+    <div class="aliases">soldat țăran</div>
+    <ul class="rel">
+      <li><b>Tovarășul de prizonierat</b> al lui Pierre (apare târziu în roman)</li>
+    </ul>
+    <p class="char">Vorbește în proverbe; personaj-cheie pentru evoluția lui Pierre.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--militari)" data-search="tihon scerbatii taran partizan 1812">
+    <h3>Tihon Șcerbatîi</h3>
+    <div class="aliases">țăran partizan</div>
+    <ul class="rel">
+      <li><b>Luptă în detașamentul de partizani</b> al lui Denisov (1812)</li>
+    </ul>
+    <p class="char">Cel mai util om din detașament, spune Tolstoi.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--militari)" data-search="lavruska ordonanta denisov">
+    <h3>Lavrușka</h3>
+    <div class="aliases">ordonanță</div>
+    <ul class="rel">
+      <li><b>Ordonanța</b> lui Denisov, apoi a lui Nikolai Rostov</li>
+    </ul>
+    <p class="char">Șmecher; are o scenă memorabilă cu Napoleon.</p>
+  </article>
+</section>
+
+<!-- SOCIETATE -->
+<section class="family" data-fam="societate" style="--fam:var(--societate)">
+  <div class="famhead"><h2>Societatea</h2></div>
+  <div class="famrule" style="background:var(--societate)"></div>
+
+  <article class="card" style="--fam:var(--societate)" data-search="anna pavlovna scherer salon petersburg doamna de onoare">
+    <h3>Anna Pavlovna Scherer</h3>
+    <div class="aliases">doamnă de onoare a împărătesei</div>
+    <ul class="rel">
+      <li><b>Fără rudenie</b> cu familiile principale — gazda salonului din Petersburg unde se deschide romanul</li>
+      <li><b>Oaspeți obișnuiți:</b> Kuraghinii, Pierre, Andrei și Liza</li>
+    </ul>
+    <p class="char">Salonul ei e un barometru al opiniei oficiale.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--societate)" data-search="marya dmitrievna ahrosimova doamna moscovita directa dragon nasa">
+    <h3>Marya Dmitrievna Ahrosimova</h3>
+    <div class="aliases">„le terrible dragon"</div>
+    <ul class="rel">
+      <li><b>Prietenă de familie</b> a Rostovilor; <b>nașa</b> Natașei</li>
+    </ul>
+    <p class="char">Doamnă moscovită de o francețe brutală; îi ceartă pe toți ca o mătușă.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--societate)" data-search="osip alexeevici bazdeev francmason mentor iosif">
+    <h3>Osip Alexeevici Bazdeev</h3>
+    <div class="aliases">francmason bătrân</div>
+    <ul class="rel">
+      <li><b>Mentorul masonic</b> al lui Pierre — întâlnirea cu el îi schimbă viața</li>
+    </ul>
+    <p class="char">Apare episodic, dar cu efect decisiv.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--societate)" data-search="julie karagina mostenitoare bogata prietena mariei karagin">
+    <h3>Julie Karagina</h3>
+    <div class="aliases">moștenitoare bogată</div>
+    <ul class="rel">
+      <li><b>Prietena prin corespondență</b> a prințesei Maria</li>
+      <li><b>Curtată</b> de Boris Drubețkoi</li>
+      <li><b>Karagin ≠ Kuraghin</b> — familii diferite!</li>
+    </ul>
+    <p class="char">Melancolică la modă.</p>
+  </article>
+</section>
+
+<!-- ISTORICE -->
+<section class="family" data-fam="istorice" style="--fam:var(--istorice)">
+  <div class="famhead"><h2>Personaje istorice reale</h2></div>
+  <div class="famrule" style="background:var(--istorice)"></div>
+
+  <article class="card" style="--fam:var(--istorice)" data-search="mihail kutuzov comandant suprem general">
+    <h3>Mihail Kutuzov</h3>
+    <div class="aliases">comandantul suprem rus</div>
+    <ul class="rel">
+      <li><b>Andrei Bolkonski îi e aghiotant</b> în 1805</li>
+      <li><b>Vechi cunoscut</b> al bătrânului prinț Bolkonski</li>
+    </ul>
+    <p class="char">Bătrân, greoi, cu un singur ochi; înțeleptul care „însoțește" evenimentele.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--istorice)" data-search="napoleon bonaparte imparat francez">
+    <h3>Napoleon Bonaparte</h3>
+    <div class="aliases">împăratul francezilor</div>
+    <ul class="rel">
+      <li><b>Adversarul</b> Rusiei; idolul de tinerețe al lui Pierre și al lui Andrei</li>
+    </ul>
+    <p class="char">Tolstoi îl demontează deliberat: mărunt, vanitos.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--istorice)" data-search="alexandru i tar rusia imparat">
+    <h3>Alexandru I</h3>
+    <div class="aliases">țarul Rusiei</div>
+    <ul class="rel">
+      <li><b>Idolatrizat</b> de tinerii ofițeri — mai ales de Nikolai Rostov</li>
+    </ul>
+    <p class="char">Tânăr, charismatic, distant.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--istorice)" data-search="bagration general schongrabern austerlitz">
+    <h3>Prințul Bagration</h3>
+    <div class="aliases">general rus</div>
+    <ul class="rel">
+      <li><b>Subordonatul</b> lui Kutuzov; Andrei îi duce ordine la Schöngrabern</li>
+    </ul>
+    <p class="char">Erou la Schöngrabern și Austerlitz.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--istorice)" data-search="mihail speranski reformator consilier">
+    <h3>Mihail Speranski</h3>
+    <div class="aliases">reformator</div>
+    <ul class="rel">
+      <li><b>Consilierul</b> țarului; <b>Andrei lucrează cu el</b> în perioada reformelor</li>
+    </ul>
+    <p class="char">Rațional, rece — Andrei se dezamăgește de el.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--istorice)" data-search="rastopcin guvernator moscova 1812 afise">
+    <h3>Contele Rastopcin</h3>
+    <div class="aliases">guvernatorul Moscovei (1812)</div>
+    <ul class="rel">
+      <li><b>Conduce Moscova</b> în timpul invaziei; drumul lui se intersectează cu al lui Pierre</li>
+    </ul>
+    <p class="char">Autor de afișe patriotice demagogice.</p>
+  </article>
+
+  <article class="card" style="--fam:var(--istorice)" data-search="barclay de tolly murat davout bennigsen generali">
+    <h3>Barclay de Tolly · Murat · Davout · Bennigsen</h3>
+    <div class="aliases">generali ruși și francezi</div>
+    <ul class="rel">
+      <li><b>Comandanți</b> în scenele militare (Barclay și Bennigsen sub/împotriva lui Kutuzov; Murat și Davout sub Napoleon)</li>
+    </ul>
+    <p class="char">Nu trebuie ținuți minte în detaliu la prima lectură.</p>
+  </article>
+</section>
+
+<div id="empty">
+  <div class="big">Niciun personaj găsit</div>
+  <p>Încearcă alt nume sau o variantă mai scurtă — de ex. „Rostov" în loc de numele complet.</p>
+</div>
+
+<section class="family" data-fam="all" id="protagsec">
+  <div class="famhead"><h2>Cei trei protagoniști</h2></div>
+  <div class="famrule" style="background:var(--ink)"></div>
+  <table style="width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14.5px;margin-top:6px">
+    <tr><th style="font-family:'PT Sans',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)">Personaj</th><th style="font-family:'PT Sans',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)">Caută…</th><th style="font-family:'PT Sans',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)">Familia</th></tr>
+    <tr><td style="padding:10px 12px;border-bottom:1px solid var(--line)"><b>Pierre Bezuhov</b></td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">sensul vieții</td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">Bezuhov</td></tr>
+    <tr><td style="padding:10px 12px;border-bottom:1px solid var(--line)"><b>Andrei Bolkonski</b></td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">gloria, apoi liniștea</td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">Bolkonski</td></tr>
+    <tr><td style="padding:10px 12px"><b>Natașa Rostova</b></td><td style="padding:10px 12px">iubirea, viața însăși</td><td style="padding:10px 12px">Rostov</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>Grafia numelor poate diferi ușor între edițiile românești (Bezuhov/Bezukov, Kuraghin/Kuragin). Relațiile menționate sunt cele stabilite din prima parte a romanului sau anunțate devreme; deznodămintele majore nu sunt dezvăluite.</footer>
+
+<script>
+(function(){
+  const input=document.getElementById('search');
+  const clearBtn=document.getElementById('clearBtn');
+  const countEl=document.getElementById('count');
+  const empty=document.getElementById('empty');
+  const chips=[...document.querySelectorAll('.chip')];
+  const protag=document.getElementById('protagsec');
+  const sections=[...document.querySelectorAll('section.family')].filter(x=>x!==protag);
+  const results=document.getElementById('results');
+  const resP=document.getElementById('resPrimary');
+  const resS=document.getElementById('resSecondary');
+  const headP=document.getElementById('headP');
+  const headS=document.getElementById('headS');
+  let fam='all';
+
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/ș|ş/g,'s').replace(/ț|ţ/g,'t').replace(/î/g,'i').replace(/ă|â/g,'a');
+
+  const famLabel={rostov:'Rostov',bolkonski:'Bolkonski',bezuhov:'Bezuhov',kuraghin:'Kuraghin',
+    drubetkoi:'Drubețkoi',militari:'Militari',societate:'Societate',istorice:'Istoric'};
+
+  const items=[];
+  sections.forEach(sec=>{
+    const secFam=sec.getAttribute('data-fam');
+    sec.querySelectorAll('.card,.warn').forEach(c=>{
+      const name=c.querySelector('h3'), ali=c.querySelector('.aliases');
+      c._orig=c.innerHTML;
+      c.setAttribute('data-famlabel',famLabel[secFam]||'');
+      items.push({
+        el:c, fam:secFam, section:sec,
+        primary:norm((c.getAttribute('data-search')||'')+' '+(name?name.textContent:'')+' '+(ali?ali.textContent:'')),
+        full:norm(c.textContent+' '+(c.getAttribute('data-search')||''))
+      });
+    });
+  });
+
+  function highlight(card,q){
+    card.innerHTML=card._orig;
+    if(!q||q.length<2)return;
+    const walker=document.createTreeWalker(card,NodeFilter.SHOW_TEXT);
+    const nodes=[];let n;
+    while(n=walker.nextNode())nodes.push(n);
+    nodes.forEach(node=>{
+      const idx=norm(node.textContent).indexOf(q);
+      if(idx<0)return;
+      const t=node.textContent;
+      const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      const span=document.createElement('span');
+      span.innerHTML=esc(t.slice(0,idx))+'<mark>'+esc(t.slice(idx,idx+q.length))+'</mark>'+esc(t.slice(idx+q.length));
+      node.replaceWith(span);
+    });
+  }
+
+  function restoreSections(){
+    items.forEach(it=>it.section.appendChild(it.el));
+  }
+
+  function update(){
+    const q=norm(input.value.trim());
+    clearBtn.style.display=input.value?'block':'none';
+    document.body.classList.toggle('searching',q!=='');
+    let visible=0;
+
+    if(q===''){
+      results.hidden=true;
+      restoreSections();
+      sections.forEach(sec=>{
+        const famOk=(fam==='all'||fam===sec.getAttribute('data-fam'));
+        sec.style.display=famOk?'':'none';
+        sec.querySelectorAll('.card,.warn').forEach(c=>{
+          c.style.display='';highlight(c,'');
+          if(famOk&&c.classList.contains('card'))visible++;
+        });
+      });
+      protag.style.display=(fam==='all')?'':'none';
+    }else{
+      sections.forEach(sec=>sec.style.display='none');
+      protag.style.display='none';
+      results.hidden=false;
+      let np=0,ns=0;
+      items.forEach(it=>{
+        const famOk=(fam==='all'||fam===it.fam);
+        const isPrimary=famOk&&it.primary.includes(q);
+        const isMention=famOk&&!isPrimary&&it.full.includes(q);
+        if(isPrimary){
+          resP.appendChild(it.el);it.el.style.display='';highlight(it.el,q);np++;
+          if(it.el.classList.contains('card'))visible++;
+        }else if(isMention){
+          resS.appendChild(it.el);it.el.style.display='';highlight(it.el,q);ns++;
+          if(it.el.classList.contains('card'))visible++;
+        }else{
+          it.el.style.display='none';it.section.appendChild(it.el);
+        }
+      });
+      headP.style.display=np?'':'none';
+      headS.style.display=ns?'':'none';
+    }
+    countEl.textContent=visible;
+    empty.style.display=visible?'none':'block';
+  }
+
+  input.addEventListener('input',update);
+  clearBtn.addEventListener('click',()=>{input.value='';update();input.focus();});
+  chips.forEach(ch=>ch.addEventListener('click',()=>{
+    fam=ch.getAttribute('data-fam');
+    chips.forEach(x=>x.setAttribute('aria-pressed',x===ch?'true':'false'));
+    update();
+  }));
+  update();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
